@@ -1,0 +1,143 @@
+<template>
+    <li>
+        <div class="ap-card ap-card-body ap-padding-small ap-card-hover">
+            <ap-grid :gutter="'small'">
+                <div class="ap-width-expand@m">
+                    <router-link
+                        class="ap-link-reset ap-point"
+                        :to="`/blotters/${slugCode}`">
+                        <h5 class="ap-margin-remove">
+                            {{item.blotter_no}}
+                        </h5>
+                        <p class="ap-text-italic ap-margin-remove">
+                            {{item.blotter_title}}
+                        </p>
+                    </router-link>
+
+                    <div class="ap-margin-small-top">
+                        <p class="ap-margin-remove">
+                            <span class="ap-margin-right" style="font-size: 11px;">INCIDENT TYPE:</span>  <span class="ap-text-italic ap-text-bold">{{item.incident_type}}</span>
+                        </p>
+                        <p class="ap-margin-remove">
+                            <span class="ap-margin-right" style="font-size: 11px;">DATE FILED:</span>  <span class="ap-text-italic ap-text-bold">{{blotterDate}}</span>
+                        </p>
+                    </div>
+                    
+
+                </div>
+                <div class="ap-text-right@m">
+                    <div>
+                        <span class="badge bg-secondary">
+                            {{item.barangay.city.name}}, {{item.barangay.province.name}}
+                        </span>
+                    </div>
+                    <div class="ap-margin-small-top">
+                        <div class="badge bg-primary"
+                            style="font-size: 14px;">
+                            {{item.barangay.barangay.name}}
+                        </div>
+                    </div>
+
+                    <div class="ap-margin-small-top"
+                        :data-tooltip="`CREATED FROM ${item.registered_domain.name}`">
+                        <span class="badge bg-light" style="color: #6c757d;">
+                            {{ item.registered_domain.name }}
+                        </span>
+                    </div>
+
+                    <div class="ap-margin-top">
+                        <small class="ap-text-italic"
+                            :data-tooltip="item.created_at">
+                            Created <ap-moment :datetime="item.created_at" />
+                        </small>
+                    </div>
+                    <div class="ap-margin-xsmall-top">
+                        <small class="ap-text-italic"
+                            :data-tooltip="item.updated_at">
+                            Updated <ap-moment :datetime="item.updated_at" />
+                        </small>
+                    </div>
+                </div>
+            </ap-grid>
+
+            <div class="ap-text-right@m ap-margin-top">
+                <ap-button
+                    v-permit:store="'my-barangay-sms'"
+                    class="dropdown-toggle ap-margin-small-left"
+                    data-bs-toggle="dropdown"
+                    aria-expanded="false"
+                    :color="'primary'"
+                    :size="'small'"
+                    :outline="true"
+                    :rounded="true">
+                    SEND MESSAGE
+                </ap-button>
+                <ul class="dropdown-menu" style="padding-left: 0px;">
+                    <li><a class="dropdown-item ap-point" @click="openModal('sendComplainantMessage')">COMPLAINANT</a></li>
+                    <li><a class="dropdown-item ap-point" @click="openModal('sendRespondentMessage')">RESPONDENT</a></li>
+                </ul>
+                
+                <router-link
+                    v-permit:update="'app-blotters'"
+                    class="ap-button ap-button-outline-warning ap-button-small ap-button-full-rounded ap-margin-xsmall-right"
+                    :to="`/blotters/${slugCode}/edit`">
+                    EDIT
+                </router-link>
+                
+                <!-- <ap-button
+                    v-permit:destroy="'app-blotters'"
+                    :color="'danger'"
+                    :size="'small'"
+                    :outline="true"
+                    :rounded="true"
+                    @click="openModal('delete')">
+                    DELETE
+                </ap-button> -->
+            </div>
+
+        </div>
+    </li>
+</template>
+
+<script>
+import { mapActions } from 'vuex';
+
+import { Dater } from '@/utils';
+
+export default
+{
+    props:
+    {
+        item: Object,
+    },
+
+    computed:
+    {
+        blotterDate()
+        {
+            return Dater.format(this.item.blotter_date);
+        },
+
+        slugCode()
+        {
+            return this.item.slug
+                ? this.item.slug.code
+                : 'DELETED'
+        },
+    },
+
+    methods:
+    {
+        ...mapActions({
+            select: 'appBlotter/select',
+        }),
+
+        openModal(name)
+        {
+            this.select(this.item);
+
+            this.$parent.toggleModal(name, true);
+        },
+    },
+};
+</script>

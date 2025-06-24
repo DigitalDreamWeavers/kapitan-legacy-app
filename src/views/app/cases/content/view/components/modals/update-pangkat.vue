@@ -1,0 +1,211 @@
+<template>
+    <ap-modal
+        :isOpen.sync="$parent.$data.updatePangkatModal"
+        :isCenter="true">
+
+        <ap-modal-body>
+            <ap-modal-title>
+                UPDATE PANGKAT MEMBERS
+            </ap-modal-title>
+
+            <hr class="ap-margin-small-top">
+
+            <div class="ap-margin-top">
+                
+                <div class="ap-text-center">
+                    <h5 class="ap-margin-remove">
+                        {{brgyCase.case_no}}
+                    </h5>
+                    <p class="ap-text-italic ap-margin-remove-top">
+                        {{brgyCase.case_title}}
+                    </p>
+                    <p class="ap-text-bold">
+                        (<span class="ap-text-italic">{{brgyCase.case_level}}</span>) {{brgyCase.case_type}}
+                    </p>
+                </div>
+                
+                <form class="ap-form-stacked ap-margin-top"
+                    @submit.prevent="submit()">
+                    <fieldset class="ap-fieldset">
+
+                        <ap-input
+                            type="text"
+                            :required="true"
+                            :label="'* Pangkat Chairman'"
+                            :placeholder="'ex. JUAN D. CRUZ'"
+                            v-model="form.pangkat_chairman"
+                            :error="hasError('pangkat_chairman') ? errors.pangkat_chairman[0] : ''" />
+
+                        <ap-input
+                            type="text"
+                            :required="true"
+                            :label="'* Pangkat Secretary'"
+                            :placeholder="'ex. JUAN D. CRUZ'"
+                            v-model="form.pangkat_secretary"
+                            :error="hasError('pangkat_secretary') ? errors.pangkat_secretary[0] : ''" />
+
+                        <ap-input
+                            type="text"
+                            :required="true"
+                            :label="'* Pangkat Member'"
+                            :placeholder="'ex. JUAN D. CRUZ'"
+                            v-model="form.pangkat_member"
+                            :error="hasError('pangkat_member') ? errors.pangkat_member[0] : ''" />
+
+                    </fieldset>
+
+                    <div class="ap-margin ap-text-right">
+                        <ap-button
+                            v-if="!submitLoading"
+                            type="button"
+                            class="ap-margin-small-right"
+                            :outline="true"
+                            @click="closeModal()">
+                            Cancel
+                        </ap-button>
+                        <ap-button
+                            type="submit"
+                            :color="'primary'"
+                            :loading="submitLoading">
+                            Submit
+                        </ap-button>
+                    </div>
+                </form>
+            </div>
+        </ap-modal-body>
+    </ap-modal>
+</template>
+
+<script>
+import { mapActions, mapGetters } from 'vuex';
+
+import Http from '@/services';
+
+import { Form, Toast, Dater } from '@/utils';
+
+export default
+{
+    data()
+    {
+        return {
+            errors: {},
+
+            form:
+            {
+                pangkat_chairman: '',
+                pangkat_secretary: '',
+                pangkat_member: '',
+            },
+
+            submitLoading: false,
+        };
+    },
+
+    created()
+    {
+        this.initialize();
+    },
+
+    computed:
+    {
+        ...mapGetters({
+            brgyCase: 'appCase/selected',
+        }),
+    },
+
+    methods:
+    {
+        ...mapActions({
+            update: 'appCase/update',
+        }),
+
+        async submit()
+        {
+            this.errors = {};
+
+            this.submitLoading = true;
+            
+            const response = await this.update({
+                url: `/case/${this.brgyCase.slug.code}/pangkat`,
+                form: this.form,
+            });
+
+            this.submitLoading = false;
+
+            if (response.status === 200)
+            {
+                this.initialize();
+                
+                Toast.success({
+                    message: 'Case has been updated.'
+                });
+
+                this.closeModal();
+            }
+            else if (response.status === 422)
+            {
+                this.errors = response.data.errors;
+
+                Toast.error({
+                    message: 'Kindly double check your form.'
+                });
+            }
+            else if (response.status === 403)
+            {
+                let message = 'Sorry, you cannot perform this action.';
+
+                Toast.error({
+                    message: response.data.error.description
+                        ? response.data.error.description
+                        : message,
+                });
+            }
+            else if (response.status === 404)
+            {
+                let message = 'Data not found. Please try again.';
+
+                Toast.error({
+                    message: response.data.error.description
+                        ? response.data.error.description
+                        : message,
+                });
+            }
+            else
+            {
+                let message = 'Something went wrong. Please try again.';
+
+                Toast.error({
+                    message: response.data.error.description
+                        ? response.data.error.description
+                        : message,
+                });
+            }
+        },
+
+        initialize()
+        {
+            this.form.pangkat_chairman = this.brgyCase.pangkat_chairman;
+            this.form.pangkat_secretary = this.brgyCase.pangkat_secretary;
+            this.form.pangkat_member = this.brgyCase.pangkat_member;
+        },
+
+        hasError(name = null)
+        {
+            return Form.hasError(this.errors, name);
+        },
+
+        closeModal()
+        {
+            this.$parent.toggleModal('updatePangkat', false);
+        },
+    },
+
+    watch:
+    {
+        brgyCase()
+        {
+            this.initialize();
+        },
+    },
+};
+</script>

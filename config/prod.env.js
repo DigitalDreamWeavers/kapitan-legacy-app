@@ -1,22 +1,22 @@
 'use strict'
-// module.exports = {
-// 	NODE_ENV: '"production"',
-//     APP_NAME: '"BCMP"',
-//     APP_VERSION: '"v1.33.4"',
-//     APP_URL: '"https://account.kapitan.ph"',
-// 	APP_API_URL: '"https://api.kapitan.ph"',
-//     APP_WEB_URL: '"https://www.kapitan.ph"',
-//     APP_API_VERSION: '"v1"',
-//     APP_API_USER: '"admin"',
-//     APP_DOMAIN_REGISTRATION: 1,
-//     APP_COOKIE_URL: '"kapitan.ph"',
-//     APP_ACCESS_TOKEN: '"kptnph_ccsstkn"',
-//     APP_REFRESH_TOKEN: '"kptnph_rfrshtkn"',
-//     APP_SOCKET_PORT: '"10001"',
-//     APP_SOCKET_CONNECTION: true,
-//     APP_BASE64: true,
-//     APP_DEBUG: false,
-// }
+module.exports = {
+	  NODE_ENV: '"production"',
+    APP_NAME: '"BCMP"',
+    APP_VERSION: '"v1.33.4"',
+    APP_URL: '"https://account.kapitan.ph"',
+	  APP_API_URL: '"https://api.kapitan.ph"',
+    APP_WEB_URL: '"https://www.kapitan.ph"',
+    APP_API_VERSION: '"v1"',
+    APP_API_USER: '"admin"',
+    APP_DOMAIN_REGISTRATION: 1,
+    APP_COOKIE_URL: '"kapitan.ph"',
+    APP_ACCESS_TOKEN: '"kptnph_ccsstkn"',
+    APP_REFRESH_TOKEN: '"kptnph_rfrshtkn"',
+    APP_SOCKET_PORT: '"10001"',
+    APP_SOCKET_CONNECTION: true,
+    APP_BASE64: true,
+    APP_DEBUG: false,
+}
 
 // module.exports = {
 // 	NODE_ENV: '"production"',

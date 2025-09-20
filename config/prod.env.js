@@ -5,7 +5,7 @@ module.exports = {
     APP_VERSION: '"v1.33.4"',
     APP_URL: '"https://account.kapitan.ph"',
 	  APP_API_URL: '"https://api.kapitan.ph"',
-    APP_WEB_URL: '"https://www.kapitan.ph"',
+    APP_WEB_URL: '"https://legacy.kapitan.ph"',
     APP_API_VERSION: '"v1"',
     APP_API_USER: '"admin"',
     APP_DOMAIN_REGISTRATION: 1,

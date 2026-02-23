@@ -43,18 +43,15 @@ export const myBarangay = {
     {
         ...baseMutations,
 
-        setProfile: (state, item) =>
-        {
+        setProfile: (state, item) => {
             state.profile = item;
         },
 
-        setPrerequisite: (state, module) =>
-        {
+        setPrerequisite: (state, module) => {
             state[module.state] = module.items;
         },
 
-        setCaseSetting: (state, data) =>
-        {
+        setCaseSetting: (state, data) => {
             state.caseSetting = data;
         },
     },
@@ -63,47 +60,43 @@ export const myBarangay = {
     {
         ...baseActions,
 
-        loadProfile: async ({ commit }, url) =>
-        {
+        loadProfile: async ({ commit }, url) => {
             commit('setLoading', { action: 'profile', boolean: true });
-    
+
             const response = await Http.get(url);
-    
+
             commit('setLoading', { action: 'profile', boolean: false });
 
-            if (response.status === 200) commit('setProfile', response.data);
-    
+            if (response && response.status === 200) commit('setProfile', response.data);
+
             return response;
         },
 
-        loadPrerequisite: async ({ commit }, module) =>
-        {
+        loadPrerequisite: async ({ commit }, module) => {
             commit('setLoading', { action: module.action, boolean: true });
-    
+
             const response = await Http.get(module.url);
-    
+
             commit('setLoading', { action: module.action, boolean: false });
 
-            if (response.status === 200) commit('setPrerequisite', { state: module.action, items: response.data.data });
-    
+            if (response && response.status === 200) commit('setPrerequisite', { state: module.action, items: response.data.data });
+
             return response;
         },
 
-        loadCaseSetting: async ({ commit }, url) =>
-        {
+        loadCaseSetting: async ({ commit }, url) => {
             commit('setLoading', { action: 'caseSetting', boolean: true });
-    
+
             const response = await Http.get(url);
-    
+
             commit('setLoading', { action: 'caseSetting', boolean: false });
 
-            if (response.status === 200) commit('setCaseSetting', response.data);
-    
+            if (response && response.status === 200) commit('setCaseSetting', response.data);
+
             return response;
         },
 
-        updateCaseSetting: async ({ commit }, data) =>
-        {
+        updateCaseSetting: async ({ commit }, data) => {
             commit('setCaseSetting', data);
         },
     },
@@ -117,7 +110,7 @@ export const myBarangay = {
         positions: state => state.positions,
 
         accounts: state => state.accounts,
-        
+
         officials: state => state.officials,
 
         members: state => state.members,

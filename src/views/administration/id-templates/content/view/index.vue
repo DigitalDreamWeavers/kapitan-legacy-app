@@ -11,6 +11,13 @@
             <div class="ap-width-1-1@s ap-width-2-3@m ap-width-2-3@l">
                 <div class="ap-subnav-wrapper">
                     <ul class="ap-subnav ap-subnav-default ap-subnav-horizontal-scroll">
+                        <li :class="{ 'ap-active': activeTab === 'preview' }">
+                            <a class="ap-point"
+                                :class="{ 'ap-text-bold': activeTab === 'preview' }"
+                                @click="switchTab('preview')">
+                                <i class="lni lni-eye ap-margin-small-right"></i> PREVIEW
+                            </a>
+                        </li>
                         <li :class="{ 'ap-active': activeTab === 'details' }">
                             <a class="ap-point"
                                 :class="{ 'ap-text-bold': activeTab === 'details' }"
@@ -30,6 +37,11 @@
 
                 <div class="card card-body ap-padding">
                     <ul class="ap-switcher">
+                        <li :class="{ 'ap-active': activeTab === 'preview'}">
+
+                            <preview-component v-if="activeTab === 'preview'" />
+
+                        </li>
                         <li :class="{ 'ap-active': activeTab === 'details'}">
 
                             <details-component v-if="activeTab === 'details'" />
@@ -58,6 +70,7 @@
 import { mapActions, mapGetters } from 'vuex';
 
 import ProfileComponent from './content/profile';
+import PreviewComponent from './content/preview';
 import DetailsComponent from './content/details';
 import ActivitiesComponent from './content/activities';
 
@@ -72,6 +85,7 @@ export default
     components:
     {
         ProfileComponent,
+        PreviewComponent,
         DetailsComponent,
         ActivitiesComponent,
 
@@ -83,7 +97,7 @@ export default
     data()
     {
         return {
-            activeTab: 'details',
+            activeTab: 'preview',
 
             updateLeftSignatureModal: false,
             updateRightSignatureModal: false,

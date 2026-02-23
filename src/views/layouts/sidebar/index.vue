@@ -203,6 +203,7 @@
                                     'my-barangay-streets',
                                     'my-barangay-business-types',
                                     'my-barangay-document-templates',
+                                    'my-barangay-id-templates',
                                     'my-barangay-case-setting',
                                 ]"
                                 :class="{ 'mm-active': settingsDropdown }">
@@ -279,6 +280,15 @@
                                         to="/barangay/templates">
                                         <a>
                                             <i class='bx bx-right-arrow-alt'></i> Document Templates
+                                        </a>
+                                    </router-link>
+
+                                    <router-link
+                                        v-show="isKapitan"
+                                        tag="li"
+                                        to="/barangay/id-templates">
+                                        <a>
+                                            <i class='bx bx-right-arrow-alt'></i> ID Templates
                                         </a>
                                     </router-link>
 

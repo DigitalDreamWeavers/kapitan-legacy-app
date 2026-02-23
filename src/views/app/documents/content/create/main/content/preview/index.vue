@@ -5,13 +5,17 @@
 
         <ap-grid :gutter="'small'">
 
-            <div class="ap-width-1-1@s ap-width-1-4@m ap-width-1-4@l">
+            <div class="ap-width-1-1@s ap-width-1-4@m ap-width-1-4@l"
+                v-if="!isSantaRita">
                 
                 <sidebar-component />
 
             </div>
 
-            <div class="ap-width-1-1@s ap-width-3-4@m ap-width-3-4@l">
+            <div 
+                :class="isSantaRita ? 'ap-width-1-1' : 'ap-width-1-1@s ap-width-3-4@m ap-width-3-4@l'"
+                :style="isSantaRita ? 'padding-left: 40px; padding-right: 40px;' : ''"
+            >
                 
                 <free-content-component
                     v-if="form.constituent_type_id == 1" />
@@ -62,6 +66,16 @@ export default
         form()
         {
             return this.$parent.$data.form;
+        },
+
+        barangay()
+        {
+            return this.$parent.$data.barangay;
+        },
+
+        isSantaRita()
+        {
+            return this.barangay.barangay_name == 'SANTA RITA' || this.barangay.id == 8404;
         },
     },
 };
